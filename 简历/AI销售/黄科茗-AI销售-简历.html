@@ -1,0 +1,398 @@
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>黄科茗 - AI销售</title>
+<style>
+  /* 第一页顶部通栏需要贴边，所以页边距只留上下，左右留白由 .content 承担 */
+  @page { size: A4; margin: 11mm 0 10mm; }
+  @page :first { margin-top: 0; }
+
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #13315c;
+    --blue: #1f6feb;
+    --blue-soft: #eaf2ff;
+    --orange: #f59e0b;
+    --ink: #1c2430;
+    --ink-2: #4a5566;
+    --ink-3: #7a8699;
+    --line: #e3e8ef;
+    --card: #f6f8fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.55;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: var(--blue); text-decoration: none; }
+
+  /* ---------- 顶部通栏 ---------- */
+  .hero {
+    position: relative;
+    background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 70%, #1a4a8a 100%);
+    color: #fff;
+    padding: 12mm 15mm 13mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -30mm; top: -40mm;
+    width: 110mm; height: 110mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(31,111,235,.35), rgba(31,111,235,0) 70%);
+  }
+  .hero-main { position: relative; z-index: 1; }
+  .hero h1 {
+    margin: 0;
+    font-size: 25pt;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.15;
+  }
+  .hero .headline {
+    margin-top: 5px;
+    font-size: 11.5pt;
+    font-weight: 500;
+    color: #cfe0ff;
+    letter-spacing: .5px;
+  }
+  .hero .headline .accent { color: var(--orange); margin: 0 6px; }
+  .hero .tagline {
+    margin-top: 6px;
+    font-size: 9.2pt;
+    color: #a9bedc;
+  }
+  .contact {
+    margin-top: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 9pt;
+    color: #e4ecf8;
+  }
+  .contact span { display: inline-flex; align-items: center; gap: 5px; }
+  .contact svg { width: 11px; height: 11px; fill: none; stroke: #8fb4ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .photo {
+    position: relative; z-index: 1;
+    width: 27mm; height: 36mm;
+    border-radius: 10px;
+    border: 2.5px solid #fff;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  /* ---------- 核心数据条 ---------- */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+    z-index: 2;
+    margin: -7mm 15mm 0;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(11,31,58,.12);
+    border: 1px solid var(--line);
+  }
+  .kpi { padding: 8px 12px 7px; text-align: center; }
+  .kpi + .kpi { border-left: 1px solid var(--line); }
+  .kpi .num {
+    font-size: 17pt;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+    font-family: "SF Pro Display", "PingFang SC", sans-serif;
+  }
+  .kpi .num small { font-size: 10pt; font-weight: 600; margin-left: 1px; }
+  .kpi .num .up { color: var(--orange); }
+  .kpi .label { margin-top: 2px; font-size: 8.4pt; color: var(--ink-2); }
+
+  /* ---------- 正文 ---------- */
+  .content { padding: 0 15mm; margin-top: 3mm; }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 7px;
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: var(--navy);
+    break-after: avoid;
+  }
+  h2::before {
+    content: "";
+    width: 4px; height: 13px;
+    border-radius: 2px;
+    background: linear-gradient(var(--blue), var(--orange));
+  }
+  h2 .en {
+    font-size: 8pt;
+    font-weight: 500;
+    color: var(--ink-3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .item { margin-bottom: 9px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .org { font-weight: 600; font-size: 10.4pt; color: var(--ink); }
+  .pill {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 8px;
+    font-size: 8.4pt;
+    font-weight: 500;
+    line-height: 17px;
+    border-radius: 9px;
+    color: var(--blue);
+    background: var(--blue-soft);
+    vertical-align: 1px;
+  }
+  .date { font-size: 8.8pt; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .meta { margin-top: 1px; font-size: 8.8pt; color: var(--ink-2); }
+  .meta .badge {
+    color: #a85f00;
+    background: #fff4e0;
+    padding: 0 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+  }
+  ul { margin: 4px 0 0; padding-left: 14px; }
+  li { margin: 2px 0; }
+  li::marker { color: var(--blue); }
+  li b { font-weight: 600; color: var(--navy); }
+  .hl { color: var(--blue); font-weight: 600; }
+
+  /* 项目卡片 */
+  .project {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 11px;
+    padding: 10px 12px 9px;
+    margin-bottom: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    break-inside: avoid;
+  }
+  .app-icon {
+    width: 40px; height: 40px;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(11,31,58,.18);
+    display: block;
+  }
+  .project .row { align-items: flex-start; }
+  .project .name { font-weight: 600; font-size: 10.6pt; color: var(--ink); }
+  .project .sub { font-size: 8.8pt; color: var(--ink-2); margin-left: 6px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 8.2pt; font-weight: 500;
+    color: #0f7b4f; background: #e3f6ec;
+    padding: 0 7px; line-height: 17px; border-radius: 9px;
+    margin-left: 6px; vertical-align: 1px;
+  }
+  .status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #16a34a; }
+  .tags { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .tag {
+    font-size: 8pt; color: var(--ink-2);
+    background: #fff; border: 1px solid var(--line);
+    padding: 0 6px; line-height: 15px; border-radius: 4px;
+  }
+  .tags a { font-size: 8.4pt; margin-left: 4px; }
+  .project ul { margin-top: 5px; }
+
+  /* 技能 */
+  .skill-row { display: grid; grid-template-columns: 62px 1fr; gap: 8px; margin-bottom: 5px; align-items: start; }
+  .skill-row .k { font-weight: 600; color: var(--navy); line-height: 19px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip {
+    font-size: 8.6pt;
+    padding: 0 8px;
+    line-height: 18px;
+    border-radius: 4px;
+    background: var(--blue-soft);
+    color: #174ea6;
+  }
+  .chip.alt { background: #f1f3f6; color: var(--ink-2); }
+
+  /* 作品展示 */
+  .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; break-inside: avoid; }
+  .shot-group {
+    padding: 10px 10px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .shot-group.gp { background: linear-gradient(160deg, #eaf2ff, #f7faff); }
+  .shot-group.rk { background: linear-gradient(160deg, #eef1f6, #f8f9fb); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .shots img {
+    width: 100%;
+    display: block;
+    border-radius: 6px;
+    border: 1px solid rgba(11,31,58,.08);
+  }
+  .shot-caption {
+    margin-top: 7px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 8.6pt; color: var(--ink-2);
+  }
+  .shot-caption img { width: 16px; height: 16px; border-radius: 4px; }
+  .shot-caption b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-main">
+    <h1>黄科茗</h1>
+    <div class="headline">求职意向：AI 销售<span class="accent">/</span>解决方案方向</div>
+    <div class="tagline">AI 产品与 B 端中台经验｜需求理解 · 跨部门沟通 · 业务价值表达</div>
+    <div class="contact">
+      <span><svg viewbox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>湖北武汉</span>
+      <span><svg viewbox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>13168391415（微信同号）</span>
+      <span><svg viewbox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>hkm20030213@163.com</span>
+      <span><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>wellness.kian2003.com</span>
+    </div>
+  </div>
+  <img class="photo" src="../../%E7%B4%A0%E6%9D%90/photo.png" alt="证件照">
+</section>
+
+<div class="kpis">
+  <div class="kpi"><div class="num"><span class="up">↓</span>66.2<small>%</small></div><div class="label">AI 总成本下降</div></div>
+  <div class="kpi"><div class="num">2<small>×</small></div><div class="label">商品上线量达原来 2 倍</div></div>
+  <div class="kpi"><div class="num">2<small>款</small></div><div class="label">App Store 独立上架</div></div>
+  <div class="kpi"><div class="num">3.78</div><div class="label">绩点 · 专业前 5%</div></div>
+</div>
+
+<main class="content">
+
+<h2>个人优势<span class="en">Strengths</span></h2>
+<div class="item"><ul>
+<li><b>沟通与需求理解：</b>有与运营、研发、算法跨部门沟通并推进需求落地的经验，注重倾听、细节核对与需求梳理，关注对方顾虑；大学期间担任班长、学院科创协会副会长，参与市场调研大赛。</li>
+<li><b>学习与实践能力：</b>本科绩点 3.78/4.0，专业前 5%；主动将 AI 工具用于产品实践，独立负责产品、设计与 AI 辅助开发，完成两款 App 的开发与上架。</li>
+<li><b>精力与拓展意愿：</b>精力充沛，愿意主动开展线下客户拜访与地推，可接受相应体力强度；参与过马拉松志愿服务。</li>
+<li><b>AI 产品与价值表达：</b>有 AI 产品与 B 端中台经验，参与 Agent 落地与模型成本优化，能结合实际项目说明 AI 的应用场景、能力边界与降本提效价值。</li>
+</ul></div>
+
+<h2>工作经历<span class="en">Experience</span></h2>
+
+<div class="item">
+  <div class="row">
+    <div><span class="org">广州棒谷科技股份有限公司</span><span class="pill">产品经理 · B 端中台</span></div>
+    <div class="date">2026.06 – 2026.08</div>
+  </div>
+  <div class="meta">项目：云图（跨境电商商品刊登中台）</div>
+  <ul><li><b>业务流程梳理：</b>围绕跨境电商商品刊登，梳理 Amazon、eBay、Shopify 等平台的步骤与字段规范，参与自动上架 Agent 搭建，串联内容生成与刊登执行。</li><li><b>工作台落地：</b>搭建落地页策划与范本刊登工作台，串联选品信息、内容生成、人工审核和平台范本填充；单人单日单平台商品上线量由 40 件提升至 <span class="hl">80 件</span>。</li><li><b>反馈转为规则：</b>汇总审核反馈，将属性、标题、类目、价格尺寸、尺码、图片、描述图 <span class="hl">7 类</span>共性问题，整理为产品、运营、研发共用的规范与校验规则。</li></ul>
+</div>
+
+<div class="item">
+  <div class="row">
+    <div><span class="org">广州小迈科技网络科技有限公司</span><span class="pill">AI 产品经理 · C 端</span></div>
+    <div class="date">2025.04 – 2026.04</div>
+  </div>
+  <div class="meta">项目：享瘦（AI 健康管理 App，DAU 约 2 万）<span class="badge">25 届优秀应届生 · CEO 直属领导特批提前转正并晋升</span></div>
+  <ul><li><b>降本价值：</b>接入自研模型、优化调用规则并设计 VIP 分层调用体系，AI 总成本下降 <span class="hl">66.2%</span>，人均成本下降 <span class="hl">70%</span>，形成可量化的 AI 应用降本案例。</li><li><b>场景方案：</b>参与 AI 私教 Agent 搭建，负责饮食、运动、身体数据、今日计划等场景的 Prompt 设计与迭代，把用户需求转成具体的 AI 功能。</li><li><b>使用效果：</b>优化 AI 录入意图分类，新增饮食、运动、轻断食等类别；异常文本拦截率降至 <span class="hl">0.3%</span>，兜底页点击率提升超过 <span class="hl">40%</span>。</li><li><b>数据验证：</b>负责记录功能迭代与指标跟踪；新用户首页记录渗透率提升 <span class="hl">7%</span>，餐食 Tab 新用户渗透率接近翻倍，整体记录成功率提升 <span class="hl">6.05%</span>。</li><li><b>协作推进：</b>与研发、算法协作推进需求落地；为 B 端数据平台提供数据支持，为 C 端内容提供搜索能力。</li></ul>
+</div>
+
+<h2>专业技能<span class="en">Skills</span></h2>
+<div class="skill-row">
+  <div class="k">方案能力</div>
+  <div class="chips"><span class="chip">业务需求与流程梳理</span><span class="chip">AI 降本提效分析</span><span class="chip">Figma 原型与交互</span><span class="chip">跨团队推进落地</span></div>
+</div>
+<div class="skill-row">
+  <div class="k">价值呈现</div>
+  <div class="chips"><span class="chip">业务指标跟踪</span><span class="chip">会员权益与付费分层</span><span class="chip">中英双语产品宣传片</span><span class="chip">产品发布物料制作</span></div>
+</div>
+<div class="skill-row">
+  <div class="k">AI 实践</div>
+  <div class="chips"><span class="chip">Agent 与 Prompt 设计</span><span class="chip">模型调用成本优化</span><span class="chip">Dify / Coze</span><span class="chip">AI 辅助开发与部署</span></div>
+</div>
+
+<h2 style="break-before: page;">个人项目<span class="en">Side Projects · 独立负责产品、设计与 AI 编程开发</span></h2>
+
+<div class="project">
+  <img class="app-icon" src="../../%E7%B4%A0%E6%9D%90/icon-goodbye-photos.png" alt="再见照片图标">
+  <div>
+    <div class="row">
+      <div><span class="name">再见照片</span><span class="sub">PicTend · iOS 相册清理工具</span><span class="status">App Store 已上架</span></div>
+      <div class="date">2026.09 – 至今</div>
+    </div>
+    <div class="tags">
+      <span class="tag">SwiftUI</span><span class="tag">iPhone / iPad</span><span class="tag">简繁英日韩 5 语言</span><span class="tag">StoreKit 订阅</span>
+      <a href="https://apps.apple.com/cn/app/id6808467377">apps.apple.com/cn/app/id6808467377</a>
+    </div>
+    <ul><li><b>需求与价值主张：</b>面向相册积压、整理时间零碎的用户，将整库清理拆成每次 <span class="hl">10 张</span>的小任务，以滑动浏览、标记、复核和系统确认降低操作负担。</li><li><b>付费方案：</b>设计“免费每天 1 组 + 会员不限次数与自定义每组数量”的权益分层，提供月付、年付、终身三档，明确免费体验与付费能力的边界。</li><li><b>体验与迭代：</b>独立负责产品、设计与 AI 辅助开发；沉淀 <span class="hl">100+</span> 条业务规则，覆盖权限、删除复核等边界；上线 5 周发布 <span class="hl">5 个版本</span>。</li></ul>
+  </div>
+</div>
+
+<div class="project">
+  <img class="app-icon" src="../../%E7%B4%A0%E6%9D%90/icon-rankivo.png" alt="Rankivo 图标">
+  <div>
+    <div class="row">
+      <div><span class="name">Rankivo</span><span class="sub">应用榜单趋势工具</span><span class="status">App Store 已上架</span></div>
+      <div class="date">2026.09 – 至今</div>
+    </div>
+    <div class="tags">
+      <span class="tag">SwiftUI</span><span class="tag">Spring Boot 3</span><span class="tag">iPhone / iPad</span><span class="tag">StoreKit 2</span>
+      <a href="https://apps.apple.com/app/id6813157811">apps.apple.com/app/id6813157811</a>
+    </div>
+    <ul><li><b>用户与定位：</b>面向独立开发者和产品人，将“发现产品机会”落实为手机端的榜单变化、应用详情与评论查看，聚焦随时查看的使用场景。</li><li><b>产品与付费设计：</b>支持免费、付费、畅销榜及国家地区切换；以 Top 50 免费体验，会员解锁完整榜单和变化，围绕核心使用价值划分权益。</li><li><b>产品展示与发布：</b>独立完成产品、设计与 AI 辅助开发，制作<span class="hl">中英双语宣传片</span>和 <span class="hl">8 个平台</span>发布物料；针对审核反馈调整元数据及购买权益流程后上架。</li></ul>
+  </div>
+</div>
+
+<div class="project">
+  <svg class="app-icon" viewbox="0 0 40 40" aria-label="知养图标">
+    <defs>
+      <lineargradient id="zy" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#34d399"></stop>
+        <stop offset="1" stop-color="#047857"></stop>
+      </lineargradient>
+    </defs>
+    <rect width="40" height="40" rx="9" fill="url(#zy)"></rect>
+    <path d="M11 27c0-9 6-15 18-16-1 11-7 17-15 17" fill="#fff" opacity=".95"></path>
+    <path d="M12 28c3-5 7-9 12-12" stroke="#059669" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+    <circle cx="29" cy="28" r="3" fill="#f59e0b"></circle>
+  </svg>
+  <div>
+    <div class="row">
+      <div><span class="name">知养</span><span class="sub">健康问答多 Agent 助手</span><span class="status">Web 已上线</span></div>
+      <div class="date">2026.09 – 至今</div>
+    </div>
+    <div class="tags">
+      <span class="tag">React 19</span><span class="tag">Node</span><span class="tag">DeepSeek</span><span class="tag">阿里云 + Caddy</span>
+      <a href="https://wellness.kian2003.com/">wellness.kian2003.com</a>
+    </div>
+    <ul><li><b>痛点转为方案：</b>基于健康产品工作中“单一 Prompt 混合任务、热量数字不稳定”的问题，独立完成多 Agent 健康问答产品并部署 Web 版本。</li><li><b>可展示的 AI 场景：</b>以总控 Agent 分发闲聊、食物热量、运动热量、饮食运动方案 <span class="hl">4 类任务</span>；使用代码计算热量目标，模型负责解释与安排。</li><li><b>能力与边界：</b>实现分层记忆和异常路由兜底；健康建议不诊断、不调药，密钥放在服务端并按 IP 限流，可结合线上产品说明 AI 的应用方式与使用边界。</li></ul>
+  </div>
+</div>
+
+<h2>教育背景<span class="en">Education</span></h2>
+<div class="item">
+  <div class="row">
+    <div><span class="org">武汉科技大学</span><span class="pill">省属重点</span><span class="meta" style="margin-left:8px">信息管理与信息系统 · 本科</span></div>
+    <div class="date">2021.09 – 2025.06</div>
+  </div>
+  <ul>
+    <li>综合绩点 <span class="hl">3.78 / 4.0</span>（专业前 5%）；发表 SCI 论文一篇，负责模型构建与求解、数据整理、论文翻译与排版。</li>
+    <li>校园实践：担任班长、学院科创协会副会长；参与市场调研大赛及马拉松志愿服务。</li>
+    <li>主修课程：数据库原理与应用、Java / Python 程序设计、信息系统分析与设计、数据分析、市场营销等。</li>
+  </ul>
+</div>
+
+</main>
+</body>
+</html>

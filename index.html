@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>黄科茗 · AI 产品经理简历</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface-2: #1a1a1a;
+      --border: #262626;
+      --border-2: #333333;
+      --text: #ffffff;
+      --text-2: #a3a3a3;
+      --text-3: #737373;
+      --accent: #ffffff;
+      --tag-bg: #1f1f1f;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-full: 9999px;
+    }
+
+    html { color-scheme: dark; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 40px 24px 80px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .card-sm {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .inner-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+
+    /* Header */
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .name {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    .title {
+      font-size: 17px;
+      color: var(--text-2);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* Badges */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-2);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .badge:hover { border-color: #555; color: var(--text); }
+
+    /* Info card */
+    .info-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .photo {
+      width: 88px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-2);
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .info-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-of-type { padding-top: 0; }
+
+    .info-label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .info-value { font-size: 14px; color: var(--text); margin-top: 3px; font-weight: 500; }
+
+    /* Two-col layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Section heading */
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 1px solid var(--border-2);
+      padding-left: 24px;
+      margin-top: 24px;
+    }
+
+    .company-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .company-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .role-tag {
+      background: var(--text);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.03em;
+    }
+
+    .meta-tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border-2);
+      color: var(--text-2);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .date-text {
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    /* Work items */
+    .work-section {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .work-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .work-item-title::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--text-3);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .work-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-list li {
+      font-size: 14px;
+      color: var(--text-2);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .work-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--text-3);
+    }
+
+    /* Skills chips */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      padding: 6px 14px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      color: var(--text-2);
+      font-weight: 500;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .chip:hover { border-color: #555; color: var(--text); }
+
+    /* Soft skills */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .soft-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .soft-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .soft-desc {
+      font-size: 13px;
+      color: var(--text-3);
+      line-height: 1.65;
+    }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .metric-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+
+    .metric-values {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .metric-before {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-arrow {
+      font-size: 14px;
+      color: var(--text-3);
+      padding-bottom: 3px;
+    }
+
+    .metric-after {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    /* Education */
+    .edu-school {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .edu-major {
+      font-size: 14px;
+      color: var(--text-2);
+      margin-top: 4px;
+    }
+    .edu-date {
+      font-size: 13px;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
+    .edu-items {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .edu-item {
+      font-size: 13px;
+      color: var(--text-2);
+      padding-left: 14px;
+      position: relative;
+    }
+    .edu-item::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--text-3);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-3);
+      padding: 24px 0 0;
+      letter-spacing: 0.04em;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .header-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .three-col { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .info-card { min-width: unset; }
+      .photo { width: 72px; height: 90px; }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 20px 16px 60px; }
+      .card { padding: 24px 20px; }
+      .card-sm { padding: 20px; }
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge, .chip { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" id="main-content">
+
+    <!-- Header -->
+    <section class="card" aria-label="个人信息">
+      <div class="header-grid">
+        <div>
+          <h1 class="name">黄科茗</h1>
+          <p class="title">AI&nbsp;产品经理 / Agent&nbsp;产品经理</p>
+          <div class="badge-row" aria-label="荣誉">
+            <span class="badge">🏆&nbsp;公司25届优秀毕业生</span>
+            <span class="badge">⚡&nbsp;CEO直属 · 特批提前转正</span>
+            <span class="badge">📈&nbsp;转正后直接晋升</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="黄科茗证件照"
+            width="88"
+            height="112"
+            class="photo"
+          />
+          <div class="info-row">
+            <div class="info-label">求职方向</div>
+            <div class="info-value">AI&nbsp;产品经理 / Agent&nbsp;产品经理</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">邮箱</div>
+            <div class="info-value">hkm20030213@163.com</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">电话</div>
+            <div class="info-value">13168391415</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">所在地</div>
+            <div class="info-value">湖北&nbsp;·&nbsp;武汉</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience + Sidebar -->
+    <div class="two-col">
+
+      <!-- Experience -->
+      <section class="card" aria-label="工作经历">
+        <div>
+          <h2 class="section-title">工作经历</h2>
+          <p class="section-sub">AI 产品 / Agent 产品方向</p>
+        </div>
+
+        <div class="timeline">
+          <div class="company-name">广州小迈科技网络科技有限公司</div>
+          <div class="company-meta">
+            <span class="role-tag">AI 产品经理</span>
+            <span class="date-text">2025.04&nbsp;–&nbsp;至今</span>
+            <span class="meta-tag">500–1000&nbsp;人</span>
+            <span class="meta-tag">B&nbsp;轮融资</span>
+          </div>
+
+          <div class="work-section">
+            <div>
+              <div class="work-item-title">用户记录体系优化</div>
+              <ul class="work-list" aria-label="用户记录体系优化工作内容">
+                <li>负责饮食记录、运动记录、身体数据记录等核心功能优化</li>
+                <li>重构记录链路与交互流程，提升用户记录效率</li>
+                <li>维护&nbsp;B&nbsp;端饮食/运动数据平台，为&nbsp;C&nbsp;端&nbsp;AI&nbsp;分析提供支撑</li>
+              </ul>
+            </div>
+            <div>
+              <div class="work-item-title">AI 私教 Agent 产品建设</div>
+              <ul class="work-list" aria-label="AI私教Agent产品建设工作内容">
+                <li>负责&nbsp;AI&nbsp;私教聊天功能与陪伴体系设计</li>
+                <li>优化&nbsp;AI&nbsp;多轮对话体验与用户互动路径</li>
+                <li>通过用户行为分析与&nbsp;ABTest&nbsp;持续优化核心指标</li>
+              </ul>
+            </div>
+            <div>
+              <div class="work-item-title">Prompt Engineering</div>
+              <ul class="work-list" aria-label="Prompt Engineering工作内容">
+                <li>搭建&nbsp;10+&nbsp;AI&nbsp;Prompt&nbsp;场景模板</li>
+                <li>覆盖饮食反馈、运动反馈、身体数据分析、喝水提醒等场景</li>
+                <li>优化&nbsp;AI&nbsp;回复结构、情绪反馈与人设风格</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <section class="card-sm" aria-label="核心能力">
+          <h2 class="section-title">核心能力</h2>
+          <div class="chip-grid">
+            <span class="chip">Prompt Engineering</span>
+            <span class="chip">A/B&nbsp;Test</span>
+            <span class="chip">用户增长</span>
+            <span class="chip">数据分析</span>
+            <span class="chip">用户留存</span>
+            <span class="chip">产品设计</span>
+          </div>
+        </section>
+
+        <section class="card-sm" aria-label="教育经历">
+          <h2 class="section-title">教育经历</h2>
+          <div style="margin-top: 16px;">
+            <div class="edu-school">武汉科技大学</div>
+            <div class="edu-major">信息管理与信息系统（本科）</div>
+            <div class="edu-date">2021.09&nbsp;–&nbsp;2025.06</div>
+            <div class="edu-items">
+              <div class="edu-item">综合绩点&nbsp;3.78/4.0（前5%）</div>
+              <div class="edu-item">发表&nbsp;SCI&nbsp;论文一篇</div>
+              <div class="edu-item">具备&nbsp;Java / Python / 数据分析基础</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Soft Skills -->
+    <section class="card" aria-label="个人特质">
+      <h2 class="section-title">个人特质</h2>
+      <p class="section-sub">驱动产品增长的底层能力</p>
+      <div class="three-col">
+        <div class="soft-card">
+          <div class="soft-title">自驱力 / Owner&nbsp;意识</div>
+          <p class="soft-desc">主动根据用户反馈抽象需求并建立任务；日常使用产品时同步对标竞品、主动产出优化思路</p>
+        </div>
+        <div class="soft-card">
+          <div class="soft-title">跨部门协作</div>
+          <p class="soft-desc">具备一定开发经验，与&nbsp;AI&nbsp;算法、研发同学沟通无障碍，能有效对齐需求细节，减少返工</p>
+        </div>
+        <div class="soft-card">
+          <div class="soft-title">AI&nbsp;First&nbsp;意识</div>
+          <p class="soft-desc">对&nbsp;AI&nbsp;探索充满热情，将常见大模型工具（Claude&nbsp;Code、OpenClaw、GPT、Stitch&nbsp;等）应用到工作与生活中，持续为工作提效</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="card" aria-label="核心业务成果">
+      <h2 class="section-title">核心业务成果</h2>
+      <p class="section-sub">数据驱动 AI 产品增长与用户留存优化</p>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">记录功能渗透率</div>
+          <div class="metric-values">
+            <div>
+              <div class="metric-sub">优化前</div>
+              <div class="metric-before">43%</div>
+            </div>
+            <div class="metric-arrow" aria-hidden="true">→</div>
+            <div>
+              <div class="metric-sub">优化后</div>
+              <div class="metric-after">62%</div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">记录成功率</div>
+          <div class="metric-values">
+            <div>
+              <div class="metric-sub">优化前</div>
+              <div class="metric-before">87%</div>
+            </div>
+            <div class="metric-arrow" aria-hidden="true">→</div>
+            <div>
+              <div class="metric-sub">优化后</div>
+              <div class="metric-after">93%</div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">记录功能&nbsp;7&nbsp;日留存</div>
+          <div class="metric-values">
+            <div>
+              <div class="metric-sub">优化前</div>
+              <div class="metric-before">33%</div>
+            </div>
+            <div class="metric-arrow" aria-hidden="true">→</div>
+            <div>
+              <div class="metric-sub">优化后</div>
+              <div class="metric-after">47%</div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">AI&nbsp;聊天页渗透率</div>
+          <div class="metric-values">
+            <div>
+              <div class="metric-sub">优化前</div>
+              <div class="metric-before">23%</div>
+            </div>
+            <div class="metric-arrow" aria-hidden="true">→</div>
+            <div>
+              <div class="metric-sub">优化后</div>
+              <div class="metric-after">34%</div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">AI&nbsp;对话开口率</div>
+          <div class="metric-values">
+            <div>
+              <div class="metric-sub">优化前</div>
+              <div class="metric-before">12%</div>
+            </div>
+            <div class="metric-arrow" aria-hidden="true">→</div>
+            <div>
+              <div class="metric-sub">优化后</div>
+              <div class="metric-after">30%</div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">AI&nbsp;对话续答率</div>
+          <div class="metric-values">
+            <div>
+              <div class="metric-sub">优化前</div>
+              <div class="metric-before">7%</div>
+            </div>
+            <div class="metric-arrow" aria-hidden="true">→</div>
+            <div>
+              <div class="metric-sub">优化后</div>
+              <div class="metric-after">27%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>黄科茗 · AI Product Manager Resume</p>
+    </footer>
+
+  </main>
+</body>
+</html>
